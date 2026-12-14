@@ -175,7 +175,7 @@ def sync_product(
         str,
         typer.Argument(help="Path to Product Definition file", metavar="PRODUCT-PATH"),
     ],
-    is_dry_run: Annotated[  # ruff:ignore[boolean-default-value-positional-argument]
+    is_dry_run: Annotated[  # ruff:ignore[boolean-positional-parameter-default]
         bool,
         typer.Option(
             "--dry-run",
@@ -183,7 +183,7 @@ def sync_product(
             help="Do not sync Product Definition. Check the file consistency only.",
         ),
     ] = False,
-    force_create: Annotated[  # ruff:ignore[boolean-default-value-positional-argument]
+    force_create: Annotated[  # ruff:ignore[boolean-positional-parameter-default]
         bool,
         typer.Option(
             "--force-create",

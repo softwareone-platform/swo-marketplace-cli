@@ -32,7 +32,7 @@ def get_version() -> str:
     return __version__
 
 
-def version_callback(show_version: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def version_callback(show_version: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     """Callback to display the CLI version and exit if requested.
 
     Args:
@@ -50,7 +50,7 @@ def main(
         bool | None,
         typer.Option("--version", callback=version_callback, is_eager=True),
     ] = None,
-    verbose: Annotated[  # ruff:ignore[boolean-default-value-positional-argument]
+    verbose: Annotated[  # ruff:ignore[boolean-positional-parameter-default]
         bool,
         typer.Option(
             "--verbose",

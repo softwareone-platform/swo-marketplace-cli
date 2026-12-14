@@ -185,17 +185,17 @@ ignore = [
   "undocumented-magic-method", # docstring for magic methods
   "undocumented-public-nested-class",
   "undocumented-public-init",
-  "incorrect-blank-line-before-class",
-  "multi-line-summary-first-line",
-  "non-imperative-mood",
+  "incorrect-blank-line-before-class-docstring",
+  "multiline-docstring-summary-on-separate-line",
+  "non-imperative-docstring-summary",
   "docstring-starts-with-this",
-  "non-capitalized-section-name",
+  "incorrectly-capitalized-docstring-section-name",
   "single-line-implicit-string-concatenation",  # implicit string concat conflicts with `ruff format`
   "explicit-string-concatenation",  # prefer explicit string concat over implicit concat
   "PLR09",   # we have our own complexity rules
   "magic-value-comparison", # do not report magic numbers
-  "no-self-use", # do not require classmethod / staticmethod when self not used
-  "raise-vanilla-args",  # long exception messages from `tryceratops`
+  "unused-self", # do not require classmethod / staticmethod when self not used
+  "raise-exception-with-message",  # long exception messages from `tryceratops`
 ]
 external = [ "AAA", "WPS" ]
 

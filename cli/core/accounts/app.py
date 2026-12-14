@@ -125,7 +125,7 @@ def extract_account(
 
 @app.command(name="list")
 def list_accounts(
-    active_only: Annotated[  # ruff:ignore[boolean-default-value-positional-argument]
+    active_only: Annotated[  # ruff:ignore[boolean-positional-parameter-default]
         bool, typer.Option("--active", "-a", help="Show only current active account")
     ] = False,
 ):

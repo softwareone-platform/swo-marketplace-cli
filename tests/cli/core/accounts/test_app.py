@@ -19,7 +19,7 @@ def vendor_token():
             name="New Account",
             type="Vendor",
         ),
-        token="idt:TKN-1111-1111:secret",  # ruff:ignore[hardcoded-password-func-arg]
+        token="idt:TKN-1111-1111:secret",  # ruff:ignore[hardcoded-password-argument]
     )
 
 
