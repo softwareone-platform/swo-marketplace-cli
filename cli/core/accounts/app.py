@@ -50,7 +50,7 @@ def add_account(
                 f"environment {environment}. Exception: {error!s}"
             )
             raise typer.Exit(code=3)
-        account = Account.from_token(token, environment)
+        account = Account.from_token(token, secret, environment)
 
     accounts = get_or_create_accounts()
     if does_account_exist(accounts, account):
