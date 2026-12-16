@@ -11,7 +11,6 @@ def test_get_authentication_success(mock_mpt_api_client, mock_mpt_api_tokens):
     secret = "idt:TKN-1111-1111:secret"
     response_payload = {
         "id": "TKN-123",
-        "token": secret,
         "account": {"id": "ACC-1", "name": "Account 1", "type": "Vendor"},
     }
     mock_mpt_api_tokens.to_dict.return_value = response_payload
@@ -26,7 +25,6 @@ def test_get_authentication_success(mock_mpt_api_client, mock_mpt_api_tokens):
             name="Account 1",
             type="Vendor",
         ),
-        token=secret,
     )
     assert result == expected_result
 
