@@ -27,13 +27,13 @@ class Account(BaseModel):
         return self.type == "Operations"
 
     @classmethod
-    def from_token(cls, token: "Token", environment: str) -> Self:
+    def from_token(cls, token: "Token", secret: str, environment: str) -> Self:
         """Create an account from an MPT token."""
         return cls(
             id=token.account.id,
             name=token.account.name,
             type=token.account.type,
-            token=token.token,
+            token=secret,
             token_id=token.id,
             environment=environment,
             is_active=True,

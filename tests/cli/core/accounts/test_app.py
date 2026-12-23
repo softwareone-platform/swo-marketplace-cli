@@ -19,17 +19,15 @@ def vendor_token():
             name="New Account",
             type="Vendor",
         ),
-        token="idt:TKN-1111-1111:secret",  # ruff:ignore[hardcoded-password-argument]
     )
 
 
 @pytest.fixture
 def existing_token_factory():
-    def factory(token_value):
+    def factory():
         return Token(
             id="TKN-1111-1111",
             account=Account(id="ACC-12342", name="Account 2", type="Vendor"),
-            token=token_value,
         )
 
     return factory
@@ -52,6 +50,23 @@ def load_stored_accounts(file_path):
 
 def assert_account_command_success(result):
     assert result.exit_code == 0, result.stdout
+
+
+def test_add_account_api_response_without_secret(
+    account_file_path, account_file_path_patch, mocker, mock_mpt_api_client, mock_mpt_api_tokens
+):
+    mocker.patch("cli.core.accounts.app.CLIMPTClient", return_value=mock_mpt_api_client)
+    mock_mpt_api_tokens.to_dict.return_value = {
+        "id": "TKN-1111-1111",
+        "account": {"id": "ACC-12345new", "name": "New Account", "type": "Vendor"},
+    }
+    secret = "idt:TKN-1111-1111:secret"
+
+    result = runner.invoke(app, ["add", secret])
+
+    assert result.exit_code == 0, result.stdout
+    assert load_stored_accounts(account_file_path)[0]["token"] == secret
+    mock_mpt_api_client.accounts.api_tokens.get.assert_called_once_with("TKN-1111-1111")
 
 
 def test_add_account_accounts_file_not_exists(
@@ -193,7 +208,7 @@ def test_add_existing_account_do_not_replace(
 ):
     mocker.patch(
         "cli.core.accounts.api.account_api_service.MPTAccountService.get_authentication",
-        return_value=existing_token_factory("idt:TKN-1111-1111:secret"),
+        return_value=existing_token_factory(),
         autospec=True,
     )
 
@@ -228,7 +243,7 @@ def test_add_existing_account_replace(
 ):
     mocker.patch(
         "cli.core.accounts.api.account_api_service.MPTAccountService.get_authentication",
-        return_value=existing_token_factory("idt:TKN-1111-1111:secret"),
+        return_value=existing_token_factory(),
         autospec=True,
     )
 

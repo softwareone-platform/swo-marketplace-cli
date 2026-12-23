@@ -27,10 +27,9 @@ def test_from_token(active_vendor_account):
             name="Account 1",
             type="Vendor",
         ),
-        token="idt:TKN-1111-1111:secret",  # ruff:ignore[hardcoded-password-argument]
     )
 
-    result = Account.from_token(token, "https://example.com")
+    result = Account.from_token(token, "idt:TKN-1111-1111:secret", "https://example.com")
 
     assert result == active_vendor_account
 
