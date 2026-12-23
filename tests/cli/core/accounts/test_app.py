@@ -19,20 +19,15 @@ def vendor_token():
             name="New Account",
             type="Vendor",
         ),
-        token="idt:TKN-1111-1111:secret",  # ruff:ignore[hardcoded-password-argument]
     )
 
 
 @pytest.fixture
-def existing_token_factory():
-    def factory(token_value):
-        return Token(
-            id="TKN-1111-1111",
-            account=Account(id="ACC-12342", name="Account 2", type="Vendor"),
-            token=token_value,
-        )
-
-    return factory
+def existing_token():
+    return Token(
+        id="TKN-1111-1111",
+        account=Account(id="ACC-12342", name="Account 2", type="Vendor"),
+    )
 
 
 @pytest.fixture
@@ -189,11 +184,11 @@ def test_add_account_token_failed(new_accounts_path_patch, mocker):
 
 
 def test_add_existing_account_do_not_replace(
-    new_accounts_path, new_accounts_path_patch, mocker, existing_token_factory
+    new_accounts_path, new_accounts_path_patch, mocker, existing_token
 ):
     mocker.patch(
         "cli.core.accounts.api.account_api_service.MPTAccountService.get_authentication",
-        return_value=existing_token_factory("idt:TKN-1111-1111:secret"),
+        return_value=existing_token,
         autospec=True,
     )
 
@@ -224,11 +219,11 @@ def test_add_existing_account_do_not_replace(
 
 
 def test_add_existing_account_replace(
-    new_accounts_path, new_accounts_path_patch, mocker, existing_token_factory
+    new_accounts_path, new_accounts_path_patch, mocker, existing_token
 ):
     mocker.patch(
         "cli.core.accounts.api.account_api_service.MPTAccountService.get_authentication",
-        return_value=existing_token_factory("idt:TKN-1111-1111:secret"),
+        return_value=existing_token,
         autospec=True,
     )
 
