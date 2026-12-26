@@ -372,7 +372,9 @@ def test_list_active_account(new_accounts_path_patch):
     ],
 )
 def test_show_account(new_accounts_path_patch, args, expected, not_expected):
-    result = runner.invoke(app, args)
+    wide_terminal = {"COLUMNS": "200"}  # secret fits on one line; wrapping: renderer tests
+
+    result = runner.invoke(app, args, env=wide_terminal)
 
     assert result.exit_code == 0, result.output
     assert all(text in result.stdout for text in expected), result.stdout

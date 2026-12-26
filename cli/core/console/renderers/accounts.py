@@ -20,7 +20,7 @@ class AccountsTableRenderer:
         table.add_column("Type")
         table.add_column("Token", no_wrap=True)
         if with_secret:
-            table.add_column("Secret", no_wrap=True)
+            table.add_column("Secret", overflow="fold", min_width=8)
         table.add_column("Environment", no_wrap=True)
         table.add_column("Active", justify="center")
 
