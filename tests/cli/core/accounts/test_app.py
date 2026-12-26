@@ -338,7 +338,17 @@ def test_list_accounts(new_accounts_path_patch):
     result = runner.invoke(app, ["list"])
 
     assert_account_command_success(result)
+    assert all((token in result.stdout) for token in ("TKN-1111-1111", "TKN-1111-1112"))
+    assert "idt:" not in result.stdout
+
+
+def test_accounts_without_command_lists_accounts(new_accounts_path_patch):
+    result = runner.invoke(app, [])
+
+    assert result.exit_code == 0, result.output
+    assert "Available accounts" in result.stdout
     assert all((account in result.stdout) for account in ("ACC-12341", "ACC-12342")), result.stdout
+    assert "idt:" not in result.stdout
 
 
 def test_list_active_account(new_accounts_path_patch):
@@ -347,6 +357,38 @@ def test_list_active_account(new_accounts_path_patch):
     assert_account_command_success(result)
     assert "ACC-12341" in result.stdout
     assert "ACC-12342" not in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("args", "expected", "not_expected"),
+    [
+        (["show"], ("ACC-12341", "TKN-1111-1111"), ("ACC-12342", "idt:", "Secret")),
+        (["show", "ACC-12342"], ("ACC-12342", "TKN-1111-1112"), ("ACC-12341", "idt:", "Secret")),
+        (
+            ["show", "ACC-12342", "--with-secret"],
+            ("ACC-12342", "Secret", "idt:TKN-1111-1112:secret2"),
+            ("ACC-12341",),
+        ),
+    ],
+)
+def test_show_account(new_accounts_path_patch, args, expected, not_expected):
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 0, result.output
+    assert all(text in result.stdout for text in expected), result.stdout
+    assert not any(text in result.stdout for text in not_expected), result.stdout
+
+
+def test_show_account_not_found(new_accounts_path_patch):
+    result = runner.invoke(app, ["show", "ACC-not-exists"])
+
+    assert result.exit_code == 3, result.stdout
+
+
+def test_show_no_active_account(account_file_path_patch):
+    result = runner.invoke(app, ["show"])
+
+    assert result.exit_code == 3, result.stdout
 
 
 @pytest.mark.parametrize(

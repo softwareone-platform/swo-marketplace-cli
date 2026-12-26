@@ -55,7 +55,6 @@ def main(
         typer.Option(
             "--verbose",
             help="Enable verbose mode with console output",
-            is_flag=True,
         ),
     ] = False,
     log_file: Annotated[
