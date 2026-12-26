@@ -22,7 +22,6 @@ def mock_basic_config(**kwargs):
 
 
 def test_log_file_writes_to_file(tmp_path, mocker):
-    mocker.patch("cli.core.accounts.app.list_accounts", return_value=[], autospec=True)
     log_file = tmp_path / "test.log"
     mocker.patch("logging.basicConfig", side_effect=mock_basic_config, autospec=True)
 
@@ -43,7 +42,6 @@ def test_verbose_and_log_file_are_exclusive():
 
 
 def test_log_file_creates_parent_directories(tmp_path, mocker):
-    mocker.patch("cli.core.accounts.app.list_accounts", return_value=[], autospec=True)
     mocker.patch("logging.basicConfig", side_effect=mock_basic_config, autospec=True)
     nested_log_file = tmp_path / "nested" / "dir" / "test.log"
 
@@ -55,18 +53,14 @@ def test_log_file_creates_parent_directories(tmp_path, mocker):
     assert nested_log_file.stat().st_size > 0
 
 
-def test_verbose_mode_propagates_to_client(mocker):
-    mocker.patch("cli.core.accounts.app.list_accounts", return_value=[], autospec=True)
-
+def test_verbose_mode_propagates_to_client():
     result = runner.invoke(app, ["--verbose", "accounts", "list"])
 
     assert result.exit_code == 0
     assert state.verbose is True
 
 
-def test_no_verbose_flags_means_no_debug(caplog, mocker):
-    mocker.patch("cli.core.accounts.app.list_accounts", return_value=[], autospec=True)
-
+def test_no_verbose_flags_means_no_debug(caplog):
     with caplog.at_level(logging.DEBUG):
         result = runner.invoke(app, ["accounts", "list"])
 

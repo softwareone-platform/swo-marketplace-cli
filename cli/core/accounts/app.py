@@ -8,6 +8,7 @@ from cli.core.accounts.flows import (
     disable_accounts_except,
     does_account_exist,
     find_account,
+    find_active_account,
     get_or_create_accounts,
     remove_account,
     write_accounts,
@@ -19,10 +20,18 @@ from cli.core.console.renderers.accounts import AccountsTableRenderer
 from cli.core.errors import (
     AccountNotFoundError,
     MPTAPIError,
+    NoActiveAccountFoundError,
 )
 
 app = typer.Typer()
 accounts_table_renderer = AccountsTableRenderer()
+
+
+@app.callback(invoke_without_command=True)
+def accounts(ctx: typer.Context) -> None:
+    """Manage SoftwareOne Marketplace accounts. Without a command, lists all accounts."""
+    if ctx.invoked_subcommand is None:
+        list_accounts(active_only=False)
 
 
 @app.command(name="add")
@@ -140,7 +149,38 @@ def list_accounts(
         console.print("No account found")
         raise typer.Exit(code=0)
 
-    console.print(accounts_table_renderer.render("Available accounts", accounts, wrap_secret=False))
+    console.print(accounts_table_renderer.render("Available accounts", accounts))
+
+
+@app.command(name="show")
+def show_account(
+    account_id: Annotated[
+        str | None,
+        typer.Argument(
+            help="SoftwareOne Marketplace Account ID. Defaults to the active account",
+            metavar="[ACCOUNT-ID]",
+            show_default=False,
+        ),
+    ] = None,
+    with_secret: Annotated[  # ruff:ignore[boolean-positional-parameter-default]
+        bool, typer.Option("--with-secret", help="Add a column with the token secret")
+    ] = False,
+):
+    """Show a SoftwareOne Marketplace account (the active one by default)."""
+    with console.status(STATUS_MSG[READING]):
+        accounts = get_or_create_accounts()
+
+    try:
+        account = (
+            find_account(accounts, account_id) if account_id else find_active_account(accounts)
+        )
+    except (AccountNotFoundError, NoActiveAccountFoundError) as error:
+        console.print(str(error))
+        raise typer.Exit(code=3)
+
+    console.print(
+        accounts_table_renderer.render("Account details", [account], with_secret=with_secret)
+    )
 
 
 if __name__ == "__main__":
