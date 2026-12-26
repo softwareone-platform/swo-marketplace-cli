@@ -54,6 +54,7 @@ Repository-specific guidance:
 - prefer existing fixtures and helpers from nearby `conftest.py` files
 - keep Marketplace API and file I/O dependencies isolated through the repository abstractions already used in the tests
 - cover plugin registration or plugin behavior when changing entry points under [`cli/plugins/`](../cli/plugins)
+- tests never touch the real home directory: [`tests/conftest.py`](../tests/conftest.py) points `HOME` to a temporary directory for the whole session and gives every test its own empty accounts file; do not import `cli` at module level in that conftest, because the accounts file path is resolved from `Path.home()` at import time
 
 ## When Tests Are Required
 

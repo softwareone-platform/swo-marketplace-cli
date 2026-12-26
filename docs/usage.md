@@ -74,9 +74,25 @@ Notes:
 ### List Accounts
 
 ```bash
+mpt-cli accounts
 mpt-cli accounts list
 mpt-cli accounts list --active
 ```
+
+`mpt-cli accounts` without a command is the same as `mpt-cli accounts list`.
+
+The Token column shows only the token ID (`TKN-XXXX-XXXX`). The token secret is shown only by `mpt-cli accounts show --with-secret`.
+
+### Show An Account
+
+```bash
+mpt-cli accounts show
+mpt-cli accounts show <account-id>
+mpt-cli accounts show <account-id> --with-secret
+```
+
+- without `<account-id>` the active account is shown
+- `--with-secret` adds a Secret column with the full token secret; in a narrow terminal the secret wraps across lines instead of being cut
 
 ### Activate An Account
 
